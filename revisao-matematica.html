@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<title>Revisão de Matemática</title>
+<meta name="claude:search" content="Página de revisão de matemática para o celular com flashcards de fórmulas e uma prova com questões de múltipla escolha. Cobre Bhaskara, vértice da parábola, PA, PG, juros, logaritmo, pontos notáveis do triângulo, reflexões e colineares. Parecido com um app de flashcards e simulado.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#eef2f7;--cd:#fff;--tx:#14213d;--mu:#5d6b86;--ac:#2f4bff;--hl:#ffe45c;--ok:#1f9d55;--bad:#d63b3b;--bd:#d5dce8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#10131a;--cd:#1a1f2b;--tx:#eaeef8;--mu:#97a3bd;--ac:#8196ff;--hl:#5c4f00;--ok:#4cd689;--bad:#ff7b7b;--bd:#2c3445}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#10131a;--cd:#1a1f2b;--tx:#eaeef8;--mu:#97a3bd;--ac:#8196ff;--hl:#5c4f00;--ok:#4cd689;--bad:#ff7b7b;--bd:#2c3445}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background-image:linear-gradient(var(--bd) 1px,transparent 1px);background-size:100% 28px}
+main{max-width:520px;margin:0 auto;padding:14px 14px 40px}
+h1{font:700 22px/1.2 Georgia,"Times New Roman",serif;margin:6px 0 12px}
+.bar{display:flex;gap:8px;margin-bottom:10px}
+.tab{flex:1;padding:11px;border:2px solid var(--tx);background:var(--cd);color:var(--tx);border-radius:10px;font:600 15px inherit;font-family:inherit}
+.tab.on{background:var(--tx);color:var(--bg)}
+select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--cd);color:var(--tx);font:15px inherit;font-family:inherit;margin-bottom:12px}
+.card{background:var(--cd);border:2px solid var(--tx);border-radius:14px;padding:18px;min-height:230px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:5px 5px 0 var(--ac)}
+.card small,.meta{color:var(--mu);font-size:13px}
+.big{font:600 20px/1.45 Georgia,"Times New Roman",serif;margin:14px 0}
+.back{background:linear-gradient(transparent 60%,var(--hl) 60%)}
+.row{display:flex;gap:10px;margin-top:16px}
+.btn{flex:1;padding:14px;border-radius:10px;border:2px solid var(--tx);background:var(--cd);color:var(--tx);font:600 16px inherit;font-family:inherit}
+.btn.ok{background:var(--ok);border-color:var(--ok);color:#fff}
+.btn.no{background:var(--bad);border-color:var(--bad);color:#fff}
+.btn.pri{background:var(--ac);border-color:var(--ac);color:#fff}
+.opt{display:block;width:100%;text-align:left;margin-top:9px;padding:13px;border-radius:10px;border:2px solid var(--bd);background:var(--cd);color:var(--tx);font:17px inherit;font-family:inherit}
+.opt.g{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,var(--cd))}
+.opt.r{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 18%,var(--cd))}
+.ex{margin-top:12px;padding:12px;border-left:4px solid var(--ac);background:var(--cd);border-radius:6px}
+.prog{height:6px;background:var(--bd);border-radius:3px;margin:0 0 10px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ac)}
+.sc{font:700 44px Georgia,serif;margin:10px 0}
+</style></head><body><main>
+<h1>Revisão de Matemática</h1>
+<div class="bar"><button class="tab on" id="t1" onclick="go('fc')">Flashcards</button><button class="tab" id="t2" onclick="go('q')">Prova</button></div>
+<select id="tm" onchange="go(mode)"></select>
+<div id="app"></div>
+</main>
+<script>
+const FC=[
+["Números","Ordem dos conjuntos numéricos","ℕ ⊂ ℤ ⊂ ℚ ⊂ ℝ<br>ℕ naturais · ℤ inteiros · ℚ racionais (fração a/b) · 𝕀 irracionais (√2, π) · ℝ = ℚ ∪ 𝕀"],
+["Números","O que é número racional?","Todo número que pode virar fração a/b (b ≠ 0): decimais exatos (0,75) e dízimas periódicas (0,333…)."],
+["Conjuntos","n(A ∪ B) = ?","n(A) + n(B) − n(A ∩ B)"],
+["Conjuntos","Símbolos","∈ pertence (elemento) · ⊂ está contido (conjunto) · ∪ união · ∩ interseção · ∅ vazio"],
+["Juros","Juros simples","J = C·i·t<br>M = C + J = C(1 + i·t)"],
+["Juros","Juros compostos","M = C(1 + i)ᵗ<br>J = M − C"],
+["Juros","Cuidados com i e t","i em decimal (5% = 0,05) e t na mesma unidade da taxa."],
+["2º grau","Discriminante Δ","Δ = b² − 4ac"],
+["2º grau","Fórmula de Bhaskara","x = (−b ± √Δ) / 2a"],
+["2º grau","Δ > 0, Δ = 0, Δ < 0","Δ > 0: duas raízes reais<br>Δ = 0: uma raiz real<br>Δ < 0: nenhuma raiz real"],
+["2º grau","Soma e produto das raízes","S = −b/a<br>P = c/a"],
+["1º grau","Função f(x) = ax + b: a raiz","x = −b/a"],
+["1º grau","Coeficiente angular m","m = (y₂ − y₁) / (x₂ − x₁)"],
+["Vértice","Vértice da parábola","xᵥ = −b / 2a<br>yᵥ = −Δ / 4a (atenção ao sinal de menos)"],
+["Vértice","a > 0 ou a < 0?","a > 0: boca para cima, vértice é o mínimo<br>a < 0: boca para baixo, vértice é o máximo"],
+["Logaritmo","Definição e condição de existência","log_b a = x ⇔ bˣ = a<br>a > 0, b > 0 e b ≠ 1"],
+["Logaritmo","Propriedades","log(a·b) = log a + log b<br>log(a/b) = log a − log b<br>log aⁿ = n·log a"],
+["Logaritmo","Valores que não mudam","log_b 1 = 0<br>log_b b = 1"],
+["PA","Termo geral","aₙ = a₁ + (n − 1)·r"],
+["PA","Soma dos termos","Sₙ = (a₁ + aₙ)·n / 2"],
+["PA","Razão","r = a₂ − a₁ (a PA soma a razão)"],
+["PG","Termo geral","aₙ = a₁ · qⁿ⁻¹"],
+["PG","Soma dos termos","Sₙ = a₁(qⁿ − 1) / (q − 1)"],
+["PG","Razão","q = a₂ / a₁ (a PG multiplica pela razão)"],
+["Triângulo","Mediana e baricentro","Mediana: do vértice ao ponto médio do lado oposto.<br>Encontro das medianas = baricentro."],
+["Triângulo","Baricentro em coordenadas","G = ((xA+xB+xC)/3 , (yA+yB+yC)/3)<br>Fica a ⅔ do vértice."],
+["Triângulo","Altura e ortocentro","Altura: do vértice, formando 90° com o lado oposto.<br>Encontro das alturas = ortocentro."],
+["Triângulo","Bissetriz e incentro","Bissetriz: divide o ângulo ao meio.<br>Encontro das bissetrizes = incentro (círculo inscrito)."],
+["Triângulo","Mediatriz e circuncentro","Mediatriz: reta perpendicular ao lado pelo ponto médio.<br>Encontro das mediatrizes = circuncentro (círculo circunscrito)."],
+["Triângulo","Altura no triângulo retângulo","h² = m·n<br>h = √(m·n), com m e n as projeções dos catetos na hipotenusa."],
+["Triângulo","Quando 3 medidas formam triângulo?","Cada lado é menor que a soma dos outros dois."],
+["Geometria","Reflexões","Eixo x: (x, y) → (x, −y)<br>Eixo y: (x, y) → (−x, y)<br>Origem: (x, y) → (−x, −y)<br>Reta y = x: (x, y) → (y, x)"],
+["Geometria","Pontos colineares","Determinante 0:<br>| x₁ y₁ 1 |<br>| x₂ y₂ 1 | = 0<br>| x₃ y₃ 1 |<br>Se for diferente de 0, formam triângulo."]
+];
+// [tema, pergunta, [correta, errada, errada, errada], explicação]
+const Q=[
+["Juros","Um capital de R$ 2.000 rende juros simples de 5% ao mês por 3 meses. Qual o montante?",["R$ 2.300","R$ 2.315,25","R$ 2.150","R$ 300"],"J = 2000·0,05·3 = 300 e M = 2000 + 300 = 2300. Os R$ 2.315,25 seriam juros compostos."],
+["Juros","R$ 1.000 a juros compostos de 10% ao ano por 2 anos. Qual o montante?",["R$ 1.210","R$ 1.200","R$ 1.100","R$ 1.020"],"M = 1000·1,1² = 1210."],
+["2º grau","As raízes de x² − 5x + 6 = 0 são:",["2 e 3","−2 e −3","1 e 6","−1 e −6"],"Δ = 25 − 24 = 1. x = (5 ± 1)/2 = 3 ou 2. Confira: soma 5 e produto 6."],
+["2º grau","Quantas raízes reais tem x² + 2x + 5 = 0?",["Nenhuma","Uma","Duas","Infinitas"],"Δ = 4 − 20 = −16 < 0, então não há raízes reais."],
+["2º grau","Qual a soma das raízes de 2x² − 8x + 6 = 0?",["4","−4","3","8"],"S = −b/a = 8/2 = 4."],
+["Vértice","Qual o vértice de y = x² − 6x + 8?",["(3, −1)","(−3, −1)","(3, 1)","(6, −1)"],"xᵥ = 6/2 = 3. yᵥ = 9 − 18 + 8 = −1 (ou −Δ/4a = −4/4)."],
+["Vértice","Qual o valor máximo de y = −x² + 4x − 1?",["3","2","−1","4"],"a < 0, então o vértice é máximo. xᵥ = 2 e yᵥ = −4 + 8 − 1 = 3."],
+["1º grau","Qual o coeficiente angular da reta que passa por (1, 2) e (3, 8)?",["3","6","2","4"],"m = (8 − 2)/(3 − 1) = 6/2 = 3."],
+["PA","Numa PA com a₁ = 3 e r = 4, qual o a₁₀?",["39","43","36","40"],"a₁₀ = 3 + 9·4 = 39. Lembre do n − 1."],
+["PA","Qual a soma dos números de 1 a 100?",["5.050","5.000","10.100","4.950"],"S = (1 + 100)·100/2 = 5050."],
+["PG","Na PG (2, 6, 18, …), qual o a₆?",["486","162","1.458","108"],"q = 3. a₆ = 2·3⁵ = 486."],
+["PG","Qual a soma dos 8 primeiros termos da PG (1, 2, 4, …)?",["255","256","127","128"],"S = 1·(2⁸ − 1)/(2 − 1) = 255."],
+["PG","Uma bactéria se divide em duas a cada hora. Quantas há após 12 horas, começando com 1?",["4.096","2.048","8.192","1.024"],"Hora 0 é o 1º termo, então a hora 12 é o 13º: a₁₃ = 2¹² = 4096."],
+["Logaritmo","Qual o valor de log₂ 32?",["5","4","16","6"],"2⁵ = 32."],
+["Logaritmo","Qual o valor de log 5 + log 2 (base 10)?",["1","7","log 7","0"],"log 5 + log 2 = log 10 = 1."],
+["Triângulo","O baricentro de A(0,0), B(6,0) e C(3,9) é:",["(3, 3)","(3, 9)","(2, 3)","(6, 3)"],"Gx = (0+6+3)/3 = 3 e Gy = (0+0+9)/3 = 3."],
+["Triângulo","O encontro das mediatrizes de um triângulo é o:",["Circuncentro","Baricentro","Incentro","Ortocentro"],"Mediatrizes → circuncentro. Medianas → baricentro. Bissetrizes → incentro. Alturas → ortocentro."],
+["Triângulo","Num triângulo retângulo, as projeções dos catetos medem m = 4 e n = 9. Qual a altura h?",["6","6,5","13","36"],"h² = m·n = 36, então h = 6."],
+["Triângulo","Qual terno de medidas forma um triângulo?",["5, 6, 10","2, 3, 6","4, 4, 9","1, 2, 3"],"O maior lado precisa ser menor que a soma dos outros: 10 < 5 + 6."],
+["Geometria","Qual o simétrico de (3, −2) em relação ao eixo y?",["(−3, −2)","(3, 2)","(−3, 2)","(−2, 3)"],"Eixo y: troca o sinal do x."],
+["Geometria","Qual o simétrico de (4, 1) em relação à reta y = x?",["(1, 4)","(−4, −1)","(4, −1)","(−1, 4)"],"Na reta y = x, troca x com y."],
+["Geometria","Para que valor de k os pontos (0,0), (1,2) e (2,k) são colineares?",["4","2","3","1"],"O determinante vale k − 4, e deve ser 0."],
+["Conjuntos","n(A) = 12, n(B) = 8 e n(A ∩ B) = 5. Quanto vale n(A ∪ B)?",["15","20","25","13"],"12 + 8 − 5 = 15."],
+["Números","Qual destes é racional?",["0,333…","√2","π","√3"],"Dízima periódica vira fração (1/3). √2, √3 e π são irracionais."]
+];
+let mode="fc",S={};
+const $=s=>document.querySelector(s);
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const temas=[...new Set(FC.map(c=>c[0]).concat(Q.map(q=>q[0])))];
+$("#tm").innerHTML='<option value="">Todos os temas</option>'+temas.map(t=>`<option>${t}</option>`).join("");
+const pick=l=>$("#tm").value?l.filter(x=>x[0]===$("#tm").value):l;
+function go(m){mode=m;$("#t1").className="tab"+(m=="fc"?" on":"");$("#t2").className="tab"+(m=="q"?" on":"");
+ if(m=="fc")fc(pick(FC));else qz(pick(Q).slice(),12)}
+function fc(l){S={d:sh(l),i:0,f:0,ns:0,r:[]};rf()}
+function rf(){const A=$("#app"),d=S.d;
+ if(!d.length){A.innerHTML='<p class="meta">Nenhum cartão neste tema.</p>';return}
+ const vb=S.i>0?'<button class="btn" style="flex:0 0 auto" onclick="bk()">← Voltar</button>':'';
+ if(S.i>=d.length){const n=v=>S.r.filter(x=>x===v).length;S.m=d.filter((c,k)=>S.r[k]!==1);
+  A.innerHTML=`<div class="card"><div><small>Fim do baralho</small><div class="sc">${n(1)}/${d.length}</div><p>Acertei ${n(1)} · Errei ${n(0)} · Não sei ${n(2)}</p></div></div><div class="row">${vb}${S.m.length?'<button class="btn no" onclick="fc(S.m)">Revisar '+S.m.length+'</button>':''}<button class="btn pri" onclick=\'go("fc")\'>Recomeçar</button></div>`;return}
+ const c=d[S.i];
+ A.innerHTML=`<div class="prog"><i style="width:${S.i/d.length*100}%"></i></div><div class="card" onclick="S.f=!S.f;rf()"><small>${c[0]} · ${S.i+1} de ${d.length}</small><div class="big ${S.f?'back':''}">${S.f?c[2]:c[1]}</div><small>${S.f?'Toque para ver a pergunta':'Toque para virar'}</small></div>`+(S.f&&S.ns?`<div class="row">${vb}<button class="btn pri" onclick="nx(2)">Próximo</button></div>`:S.f?`<div class="row">${vb}<button class="btn no" onclick="nx(0)">Errei</button><button class="btn ok" onclick="nx(1)">Acertei</button></div>`:`<div class="row">${vb}<button class="btn" onclick="S.f=1;S.ns=1;rf()">Não sei</button></div>`)}
+function rfOld(){const A=$("#app"),d=S.d;
+ if(!d.length){A.innerHTML='<p class="meta">Nenhum cartão neste tema.</p>';return}
+ if(S.i>=d.length){A.innerHTML=`<div class="card"><div><small>Fim do baralho</small><div class="sc">${S.ok}/${d.length}</div><p>Você acertou ${S.ok} cartões.</p></div></div><div class="row">${S.miss.length?'<button class="btn no" onclick="fc(S.miss)">Revisar '+S.miss.length+' erros</button>':''}<button class="btn pri" onclick="go(\'fc\')">Recomeçar</button></div>`;return}
+ const c=d[S.i];
+ A.innerHTML=`<div class="prog"><i style="width:${S.i/d.length*100}%"></i></div><div class="card" onclick="S.f=!S.f;rf()"><small>${c[0]} · ${S.i+1} de ${d.length}</small><div class="big ${S.f?'back':''}">${S.f?c[2]:c[1]}</div><small>${S.f?'Toque para ver a pergunta':'Toque para virar'}</small></div>`+(S.f?'<div class="row"><button class="btn no" onclick="nx(0)">Errei</button><button class="btn ok" onclick="nx(1)">Acertei</button></div>':'')}
+function nx(r){S.r[S.i]=r;S.i++;S.f=0;S.ns=0;rf()}
+function bk(){S.i--;S.f=0;S.ns=0;S.r[S.i]=undefined;rf()}
+function qz(l,n){S={q:sh(l).slice(0,n).map(q=>({q,o:sh(q[2].map((t,k)=>[t,k==0]))})),i:0,sc:0,a:-1,miss:[]};rq()}
+function rq(){const A=$("#app"),qs=S.q;
+ if(!qs.length){A.innerHTML='<p class="meta">Nenhuma questão neste tema.</p>';return}
+ if(S.i>=qs.length){const p=Math.round(S.sc/qs.length*100);
+  A.innerHTML=`<div class="card"><div><small>Resultado</small><div class="sc">${S.sc}/${qs.length}</div><p>${p>=70?'Boa! Continue treinando.':'Revise os erros e tente de novo.'}</p></div></div><div class="row">${S.miss.length?'<button class="btn no" onclick="qz(S.miss,99)">Refazer '+S.miss.length+' erros</button>':''}<button class="btn pri" onclick="go(\'q\')">Nova prova</button></div>`;return}
+ const o=qs[S.i];
+ A.innerHTML=`<div class="prog"><i style="width:${S.i/qs.length*100}%"></i></div><div class="meta">${o.q[0]} · questão ${S.i+1} de ${qs.length}</div><div class="big">${o.q[1]}</div>`+o.o.map((x,k)=>`<button class="opt" onclick="ans(${k})">${x[0]}</button>`).join("")+'<div id="ex"></div>'}
+function ans(k){if(S.a>=0)return;const o=S.q[S.i];S.a=k;const b=document.querySelectorAll(".opt");
+ o.o.forEach((x,j)=>{if(x[1])b[j].classList.add("g");else if(j==k)b[j].classList.add("r")});
+ if(o.o[k][1])S.sc++;else S.miss.push(o.q);
+ $("#ex").innerHTML=`<div class="ex">${o.o[k][1]?'<b>Certo.</b> ':'<b>Não foi dessa vez.</b> '}${o.q[3]}</div><div class="row"><button class="btn pri" onclick="S.i++;S.a=-1;rq()">${S.i+1>=S.q.length?'Ver resultado':'Próxima'}</button></div>`}
+go("fc");
+</script></body></html>
